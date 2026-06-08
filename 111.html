@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>積水太陽光電 - 智慧監控儀表板</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+
+    <nav class="bg-blue-600 text-white shadow-md p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold tracking-wide">
+                <i class="fa-solid fa-solar-panel mr-2"></i>積水太陽光電監控系統
+            </h1>
+            <div class="flex items-center space-x-4">
+                <span class="text-sm bg-blue-700 px-3 py-1 rounded-full">
+                    <span class="inline-block w-2 h-2 rounded-full bg-green-400 animate-pulse mr-1"></span> 系統連線正常
+                </span>
+                <span id="current-time" class="text-sm opacity-90"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-8">
+        
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500 font-medium">今日發電量</p>
+                    <h3 class="text-2xl font-bold text-gray-800 mt-1">1,245 <span class="text-base font-normal text-gray-500">kWh</span></h3>
+                </div>
+                <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center text-amber-500 text-xl">
+                    <i class="fa-solid fa-sun"></i>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500 font-medium">即時發電功率</p>
+                    <h3 class="text-2xl font-bold text-gray-800 mt-1">158.4 <span class="text-base font-normal text-gray-500">kW</span></h3>
+                </div>
+                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-500 text-xl">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500 font-medium">累計總發電量</p>
+                    <h3 class="text-2xl font-bold text-gray-800 mt-1">452,890 <span class="text-base font-normal text-gray-500">kWh</span></h3>
+                </div>
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-500 text-xl">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500 font-medium">減碳貢獻量</p>
+                    <h3 class="text-2xl font-bold text-gray-800 mt-1">228.7 <span class="text-base font-normal text-gray-500">公噸</span></h3>
+                </div>
+                <div class="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center text-emerald-500 text-xl">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 lg:col-span-1">
+                <h2 class="text-lg font-bold text-gray-800 mb-4 border-b pb-2">逆變器運作狀態</h2>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <span class="font-medium text-sm">#1 逆變器 (A棟頂樓)</span>
+                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">運作中</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <span class="font-medium text-sm">#2 逆變器 (B棟頂樓)</span>
+                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">運作中</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <span class="font-medium text-sm">#3 逆變器 (地面型)</span>
+                        <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded">待機中</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 lg:col-span-2 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-lg font-bold text-gray-800 mb-4 border-b pb-2">即時日照與環境數據</h2>
+                    <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded mb-4">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm text-amber-700 font-medium">
+                                    提示：若環境日照數據無法載入，請檢查網路或代理服務狀態。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 h-48 rounded-lg border border-dashed border-gray-300 flex items-center justify-center text-gray-400">
+                    <div class="text-center">
+                        <i class="fa-solid fa-chart-area text-3xl mb-2"></i>
+                        <p class="text-sm">【日照強度趨勢圖區塊】已連接至雲端資料庫</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="mt-12 py-6 bg-gray-800 text-center text-gray-400 text-xs">
+        &copy; 2026 積水太陽光電 版權所有. 系統維護電話：0800-xxx-xxx
+    </footer>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('current-time').innerText = now.toLocaleString('zh-TW');
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>積水太陽光電</title>
+<style>
+  /* 基礎樣式 */
+  body, html {
+    height: 100%;
+    margin: 0;
+    overflow: hidden; /* 從 5.html 繼承，防止出現捲動條 */
+  }
+
+  /* 主容器，採用 flex 佈局，切分左右兩區塊 (30% vs 70%) */
+  .main-container {
+    height: 100%;
+    display: flex;
+  }
+
+  /* 左側 30% 的 iframe */
+  .frame30 {
+    width: 30%;
+    height: 200%;
+    border: none;
+  }
+
+  /* 右側 70% 的容器 */
+  .frame70 {
+    width: 70%;
+    height: 100%;
+    border: none;
+  }
+
+  /* 以下為從 5.html 整合過來的樣式 */
+  
+  /* 網格容器，用於顯示 2x2 的 iframe */
+  .grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    height: 100%;
+  }
+
+  /* 每個網格項目的外層包裝 */
+  .frame-wrapper {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; 
+  }
+
+  /* 網格內的 iframe 樣式 */
+  .grid-frame {
+    width: 200%;
+    height: 300%;
+    transform: scale(0.5,0.6);
+    transform-origin: 0 0;
+    border: none;
+    overflow: hidden; 
+  }
+</style>
+</head>
+<body>
+
+<div class="main-container">
+
+  <iframe class="frame30" src="https://ien.com.tw/portal/solar/solarRealtimeInfoReport.action?simpleSolar=true&buildingId=16017256eafd5e56a4aa86527b6f101b&display=true"></iframe>
+
+  <div class="frame70">
+    <div class="grid-container">
+      <div class="frame-wrapper">
+         <iframe class="grid-frame" src="https://ien.com.tw/portal/solar/solarRealtimeInfoReport.action?buildingId=25727&simpleSolar=true"></iframe>
+      </div>
+      <div class="frame-wrapper">
+         <iframe class="grid-frame" src="https://ien.com.tw/portal/solar/solarRealtimeInfoReport.action?buildingId=25640&simpleSolar=true"></iframe>
+      </div>
+      <div class="frame-wrapper">
+         <iframe class="grid-frame" src="https://ien.com.tw/portal/solar/solarRealtimeInfoReport.action?buildingId=27323&simpleSolar=true"></iframe>
+      </div>
+      <div class="frame-wrapper">
+        <iframe class="grid-frame" src="https://ien.com.tw/portal/solar/solarRealtimeInfoReport.action?buildingId=27316&simpleSolar=true"></iframe>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>積水太陽光電</title>
+<style>
+html, body {
+    height: 100%;
+    margin: 0;
+}
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    height: 100%;
+}
+.frame {
+    border: none;
+    width: 200%;
+    height: 300%;
+    transform: scale(0.5,0.8); 
+
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <iframe class="frame" src="https://ien.com.tw/portal/solar/solarRealtimeInfoReport.action?buildingId=25727&simpleSolar=true"></iframe>
+ <iframe class="frame" src="https://ien.com.tw/portal/solar/solarRealtimeInfoReport.action?buildingId=25640&simpleSolar=true"></iframe>
+  <iframe class="frame" src="https://ien.com.tw/portal/solar/solarRealtimeInfoReport.action?buildingId=27323&simpleSolar=true"></iframe>
+  <iframe class="frame" src="https://ien.com.tw/portal/solar/solarRealtimeInfoReport.action?buildingId=27316&simpleSolar=true"></iframe>
+</div>
+
+</body>
+</html>

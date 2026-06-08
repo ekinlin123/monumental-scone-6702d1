@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>螢幕分割網頁</title>
+    <style>
+        /* --- 基礎設定 --- */
+        /*
+         * 移除 body 和 html 的預設邊界和內距，
+         * 並讓它們佔滿整個視窗，隱藏捲軸。
+         */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden; 
+            font-family: sans-serif;
+        }
+
+        /* --- 主要版面配置 --- */
+        /*
+         * 使用 Flexbox 建立一個垂直排列的主容器，
+         * 讓畫面分割為上下兩部分。
+         */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%; /* 視窗寬度的 100% */
+            height: 100%; /* 視窗高度的 100% */
+        }
+
+        /*
+         * 上方框架 (Frame 1) 的容器
+         * 佔據螢幕高度的 40%。
+         */
+        .frame-top {
+            width: 100%;
+            height: 30%;
+            border-bottom: 0px solid #333; /* 加上分隔線 */
+            box-sizing: border-box; /* 讓邊框不會增加額外寬高 */
+        }
+
+        /*
+         * 下方四個框架的容器
+         * 使用 Flexbox 並設定 flex-wrap: wrap，
+         * 讓框架能自動換行排列成 2x2 的網格。
+         * 總共佔據螢幕高度的 60%。
+         */
+        .bottom-container {
+            display: flex;
+            flex-wrap: wrap;
+            width: 100%;
+            height: 70%;
+        }
+
+        /*
+         * 下方框架 (Frame 2, 3, 4, 5) 的容器
+         * 寬度為其父容器 (bottom-container) 的 50%。
+         * 高度也為其父容器的 50%，也就是螢幕總高度的 30% (60% * 50%)。
+         */
+        .frame-bottom {
+            width: 50%;
+            height: 50%;
+            border-right:0px solid #333;
+            border-bottom:0px solid #333;
+            box-sizing: border-box;
+        }
+        /* 清除特定邊框以美化外觀 */
+        .frame-bottom:nth-child(2n) {
+            border-right: none;
+        }
+        .frame-bottom:nth-child(3),
+        .frame-bottom:nth-child(4) {
+            border-bottom: none;
+        }
+
+        /* --- Iframe 縮放設定 --- */
+        /*
+         * 這是包住 iframe 的外層 div，是實現縮放效果的關鍵。
+         * width 和 height 設為 100% 來填滿父層的框架容器。
+         * overflow: hidden 會將 iframe 超出這個 div 的部分裁切掉。
+         */
+        .iframe-wrapper {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: relative; /* 讓內部的 iframe 可以絕對定位 */
+        }
+
+        /*
+         * 所有 iframe 的通用樣式
+         * transform-origin 設為 0 0，確保縮放的基準點在左上角。
+         */
+        .scaled-iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border: none;
+            transform-origin: 0 0;
+        }
+
+        /*
+         * Frame 1 的 iframe 特定縮放
+         * 根據需求【寬度不變，高度縮小為 1/3】
+         * 我們只縮放 Y 軸 (高度)。
+         * 為了讓內容看起來是完整的，我們需要將 iframe 的原始高度設為容器的 300% (1 / 0.3333)。
+         */
+        #frame1-iframe {
+            width: 100%;
+            height: 200%;
+            transform: scaleY(0.5);
+        }
+
+        /*
+         * 下方四個 iframe 的特定縮放
+         * 根據需求【寬度縮小為 1/2，高度縮小為 1/3】
+         * 我們同時縮放 X 軸 (寬度) 和 Y 軸 (高度)。
+         * 原始寬度設為 200% (1 / 0.5)，原始高度設為 300% (1 / 0.3333)。
+         */
+        .bottom-iframe {
+            width: 200%;
+            height: 300%;
+            transform: scaleX(0.5) scaleY(0.55);
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="frame-top">
+            <div class="iframe-wrapper">
+                <iframe id="frame1-iframe" class="scaled-iframe" src="https://reurl.cc/yR8WDl"></iframe>
+            </div>
+        </div>
+
+        <div class="bottom-container">
+            <div class="frame-bottom">
+                <div class="iframe-wrapper">
+                    <iframe class="scaled-iframe bottom-iframe" src="https://reurl.cc/70X9pd"></iframe>
+                </div>
+            </div>
+
+            <div class="frame-bottom">
+                <div class="iframe-wrapper">
+                    <iframe class="scaled-iframe bottom-iframe" src="https://reurl.cc/rrqn31"></iframe>
+                </div>
+            </div>
+
+            <div class="frame-bottom">
+                <div class="iframe-wrapper">
+                     <iframe class="scaled-iframe bottom-iframe" src="https://reurl.cc/5KvDXq"></iframe>
+                </div>
+            </div>
+
+            <div class="frame-bottom">
+                <div class="iframe-wrapper">
+                    <iframe class="scaled-iframe bottom-iframe" src="https://reurl.cc/QYR5NM"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>積水太陽光電 - 聯網全畫面監控</title>
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        background-color: #1a1a1a;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+    /* 四分格佈局 */
+    .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        height: 100%;
+        gap: 2px; /* 格線間距 */
+        background-color: #333;
+    }
+    .frame-wrapper {
+        width: 100%;
+        height: 100%;
+        overflow: hidden; 
+        position: relative; 
+        background-color: #fff;
+    }
+    /* 讓內嵌網頁完美的撐滿四分之一視窗 */
+    .frame {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+    /* 載入中動畫提示 */
+    .loading {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #666;
+        font-size: 14px;
+        z-index: 0;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="frame-wrapper">
+    <div class="loading">數據載入中...</div>
+    <iframe class="frame" id="frame-25727"></iframe>
+  </div>
+  
+  <div class="frame-wrapper">
+    <div class="loading">數據載入中...</div>
+    <iframe class="frame" id="frame-25640"></iframe>
+  </div>
+  
+  <div class="frame-wrapper">
+    <div class="loading">數據載入中...</div>
+    <iframe class="frame" id="frame-27323"></iframe>
+  </div>
+  
+  <div class="frame-wrapper">
+    <div class="loading">數據載入中...</div>
+    <iframe class="frame" id="frame-27316"></iframe>
+  </div>
+</div>
+
+<script>
+    // 定義四個案場的 Building ID
+    const buildingIds = ['25727', '25640', '27323', '27316'];
+    
+    // 使用公開的 CORS 代理伺服器（這裡使用 corsproxy.io，您也可以換成其他的）
+    const proxyUrl = 'https://corsproxy.io/?';
+
+    buildingIds.forEach(id => {
+        const targetUrl = `https://ien.com.tw/portal/solar/solarRealtimeInfoReport.action?buildingId=${id}&simpleSolar=true`;
+        
+        // 透過代理伺服器抓取中華電信的網頁 HTML
+        fetch(proxyUrl + encodeURIComponent(targetUrl))
+            .then(response => response.text())
+            .then(html => {
+                const iframe = document.getElementById(`frame-${id}`);
+                const iframeDoc = iframe.contentWindow.document;
+                
+                // 修正中華電信網頁內相對路徑的圖片與 CSS 資源，改為絕對路徑
+                let fixedHtml = html.replace(/src="\/portal/g, 'src="https://ien.com.tw/portal');
+                fixedHtml = fixedHtml.replace(/href="\/portal/g, 'href="https://ien.com.tw/portal');
+                
+                // 將修正後的 HTML 寫入 iframe
+                iframeDoc.open();
+                iframeDoc.write(fixedHtml);
+                iframeDoc.close();
+            })
+            .catch(err => {
+                console.error(`無法載入案場 ${id}:`, err);
+                document.getElementById(`frame-${id}`).previousElementSibling.innerText = "數據載入失敗，請重新整理";
+            });
+    });
+</script>
+
+</body>
+</html>

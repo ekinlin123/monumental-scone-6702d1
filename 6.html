@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>積水太陽光電</title>
+<style>
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden; /* 確保頁面本身不會出現滾動條 */
+}
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    height: 100%;
+}
+.frame-wrapper {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; 
+    position: relative; 
+}
+.frame {
+    position: absolute;
+    width: 150%; 
+     height: 200%; 
+    transform: scale(0.7,0.7); /* 再透過 scaleX 將寬度縮回 50% */
+
+    top: 0; /* 將頂部與容器對齊，這樣 overflow 才能裁掉下半部 */
+
+    /* --- 其他設定 --- */
+    transform-origin: 0 0; /* 設定縮放的原點為左上角 */
+    border: none;
+    left: 0;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="frame-wrapper">
+    <iframe class="frame" src="https://ien.com.tw/portal/solar/solarRealtimeInfoReport.action?buildingId=25727&simpleSolar=true"></iframe>
+  </div>
+  <div class="frame-wrapper">
+    <iframe class="frame" src="https://ien.com.tw/portal/solar/solarRealtimeInfoReport.action?buildingId=25640&simpleSolar=true"></iframe>
+  </div>
+  <div class="frame-wrapper">
+    <iframe class="frame" src="https://ien.com.tw/portal/solar/solarRealtimeInfoReport.action?buildingId=27323&simpleSolar=true"></iframe>
+  </div>
+  <div class="frame-wrapper">
+    <iframe class="frame" src="https://ien.com.tw/portal/solar/solarRealtimeInfoReport.action?buildingId=27316&simpleSolar=true"></iframe>
+  </div>
+</div>
+
+</body>
+</html>
